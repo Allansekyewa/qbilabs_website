@@ -1,23 +1,43 @@
-import { type Page } from '@/types';
-
-export function Logo({ onClick, size = 28 }: { onClick?: (p: Page) => void; size?: number }) {
-  const h = size;
+export function Logo({ onClick, size = 32 }: { onClick?: () => void; size?: number }) {
   return (
     <button
-      onClick={() => onClick?.('home')}
+      onClick={() => onClick?.()}
       className="flex items-center gap-2.5 group"
       aria-label="QbiLabs home"
     >
-      <span className="relative inline-flex" style={{ width: h, height: h }}>
-        <svg viewBox="0 0 32 32" width={h} height={h} className="block">
-          <rect width="32" height="32" rx="2" className="fill-deep transition-colors" />
-          <rect x="9" y="8" width="14" height="3" className="fill-paper" />
-          <rect x="9" y="14.5" width="9" height="3" className="fill-paper" />
-          <circle cx="20.5" cy="20" r="3.5" className="fill-paper" />
-        </svg>
-      </span>
+      <svg
+        viewBox="5 7 28 30"
+        width={size}
+        height={size}
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        className="shrink-0"
+        style={{ overflow: 'visible' }}
+      >
+        {/* Broken arc — gap at bottom-right, 300° sweep */}
+        <path
+          d="M 14.75 29.09 A 10.5 10.5 0 1 1 25.25 29.09"
+          stroke="#0A2540"
+          strokeWidth="3.4"
+          strokeLinecap="round"
+          fill="none"
+        />
+
+        {/* Tail — grows from inside the gap, shoots diagonally out */}
+        <line
+          x1="22"
+          y1="27"
+          x2="30.5"
+          y2="34.5"
+          stroke="#0A2540"
+          strokeWidth="3.4"
+          strokeLinecap="round"
+        />
+      </svg>
+
+      {/* Wordmark */}
       <span className="font-display font-semibold text-[1.15rem] tracking-tight text-ink group-hover:text-deep transition-colors">
-        Qbi<span className="text-deep">Labs</span>
+        Qbi<span className="text-deep group-hover:text-ink transition-colors">Labs</span>
       </span>
     </button>
   );

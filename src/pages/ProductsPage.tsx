@@ -1,13 +1,13 @@
-import { ArrowUpRight, QrCode, Wallet, Check } from 'lucide-react';
-import { type Page } from '@/types';
+import { ArrowUpRight, Wallet, Check } from 'lucide-react';
+import { KoddlyLogo } from '@/components/KoddlyLogo';
 
 const products = [
   {
-    icon: QrCode,
-    name: 'Kodte',
+    icon: null,
+    name: 'Koddly',
     tagline: 'QR menu ordering & event ticketing.',
     status: 'In development',
-    desc: 'A QR-code-based platform that lets restaurants and hotels offer contactless menu ordering — customers scan, browse, and order from their phone. Kodte also handles ticketing for events, from sales to check-in, all in one system.',
+    desc: 'A QR-code-based platform that lets restaurants and hotels offer contactless menu ordering — customers scan, browse, and order from their phone. Koddly also handles ticketing for events, from sales to check-in, all in one system.',
     features: ['QR code menu ordering', 'Restaurant & hotel support', 'Event ticketing & sales', 'Contactless ordering flow', 'Real-time order management', 'Check-in & verification'],
   },
   {
@@ -27,9 +27,14 @@ const process = [
   { step: 'Operate', desc: 'We run what we build. Monitoring, support, and continuous improvement — the product never leaves our hands.' },
 ];
 
-export function ProductsPage({ onNavigate }: { onNavigate: (p: Page) => void }) {
+function scrollTo(id: string) {
+  const el = document.getElementById(id);
+  if (el) el.scrollIntoView({ behavior: 'smooth' });
+}
+
+export function ProductsPage() {
   return (
-    <div className="pt-28 sm:pt-32">
+    <div className="pt-20 sm:pt-24">
       {/* Header */}
       <section className="pb-16 sm:pb-20 border-b border-rule">
         <div className="max-w-page mx-auto px-5 sm:px-8">
@@ -62,9 +67,13 @@ export function ProductsPage({ onNavigate }: { onNavigate: (p: Page) => void }) 
             >
               <div className={`lg:col-span-5 ${i % 2 === 1 ? 'lg:[direction:ltr]' : ''}`}>
                 <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 bg-deep text-paper flex items-center justify-center">
-                    <s.icon size={24} strokeWidth={1.5} />
-                  </div>
+                  {s.name === 'Koddly' ? (
+                    <KoddlyLogo size={48} />
+                  ) : (
+                    <div className="w-12 h-12 bg-deep text-paper flex items-center justify-center">
+                      {s.icon && <s.icon size={24} strokeWidth={1.5} />}
+                    </div>
+                  )}
                   <span className="font-display text-sm text-deep/50 font-medium">
                     {String(i + 1).padStart(2, '0')}
                   </span>
@@ -74,8 +83,6 @@ export function ProductsPage({ onNavigate }: { onNavigate: (p: Page) => void }) 
                   <span className={`shrink-0 text-[0.7rem] uppercase tracking-wider px-2.5 py-1 border ${
                     s.status === 'In production'
                       ? 'text-deep border-deep/30 bg-deep/5'
-                      : s.status === 'Internal tool'
-                      ? 'text-ink/50 border-rule bg-mist'
                       : 'text-ink/50 border-rule bg-mist'
                   }`}>
                     {s.status}
@@ -131,7 +138,7 @@ export function ProductsPage({ onNavigate }: { onNavigate: (p: Page) => void }) 
             conversation with operators who need what we're building.
           </p>
           <button
-            onClick={() => onNavigate('contact')}
+            onClick={() => scrollTo('contact')}
             className="mt-8 inline-flex items-center gap-2 bg-ink text-paper px-6 py-3.5 font-medium hover:bg-deep transition-colors"
           >
             Get in touch <ArrowUpRight size={18} />

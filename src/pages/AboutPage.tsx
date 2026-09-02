@@ -1,4 +1,3 @@
-import { type Page } from '@/types';
 import { ArrowUpRight } from 'lucide-react';
 
 const timeline = [
@@ -15,9 +14,14 @@ const values = [
   { title: 'Stay technical', body: "Leadership still ships code. We don't promote people out of engineering — we make room for them to lead while still building." },
 ];
 
-export function AboutPage({ onNavigate }: { onNavigate: (p: Page) => void }) {
+function scrollTo(id: string) {
+  const el = document.getElementById(id);
+  if (el) el.scrollIntoView({ behavior: 'smooth' });
+}
+
+export function AboutPage() {
   return (
-    <div className="pt-28 sm:pt-32">
+    <div className="pt-20 sm:pt-24">
       {/* Header */}
       <section className="pb-16 sm:pb-20 border-b border-rule">
         <div className="max-w-page mx-auto px-5 sm:px-8">
@@ -40,7 +44,7 @@ export function AboutPage({ onNavigate }: { onNavigate: (p: Page) => void }) {
         </div>
       </section>
 
-      {/* Story — asymmetric with pull quote */}
+      {/* Story */}
       <section className="py-20 sm:py-28">
         <div className="max-w-page mx-auto px-5 sm:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
@@ -138,13 +142,13 @@ export function AboutPage({ onNavigate }: { onNavigate: (p: Page) => void }) {
           <div className="border-t border-rule pt-12 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
             <div>
               <h2 className="font-display text-2xl font-semibold text-ink">Want to build with us?</h2>
-              <p className="mt-2 text-ink/65">We're hiring engineers. See open roles.</p>
+              <p className="mt-2 text-ink/65">Get in touch and let's talk.</p>
             </div>
             <button
-              onClick={() => onNavigate('careers')}
+              onClick={() => scrollTo('contact')}
               className="inline-flex items-center gap-2 bg-ink text-paper px-6 py-3.5 font-medium hover:bg-deep transition-colors"
             >
-              View open roles <ArrowUpRight size={18} />
+              Contact us <ArrowUpRight size={18} />
             </button>
           </div>
         </div>

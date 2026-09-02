@@ -1,12 +1,12 @@
-import { ArrowUpRight, ArrowDown, QrCode, Wallet } from 'lucide-react';
-import { type Page } from '@/types';
+import { ArrowUpRight, ArrowDown, Wallet } from 'lucide-react';
+import { KoddlyLogo } from '@/components/KoddlyLogo';
 
 const products = [
   {
-    icon: QrCode,
-    name: 'Kodte',
+    icon: null,
+    name: 'Koddly',
     tagline: 'QR menu ordering & event ticketing',
-    desc: 'A QR-code-based platform for restaurants and hotels to offer contactless menu ordering. Customers scan, browse, and order from their phone. Kodte also handles ticketing for events — from sales to check-in.',
+    desc: 'A QR-code-based platform for restaurants and hotels to offer contactless menu ordering. Customers scan, browse, and order from their phone. Koddly also handles ticketing for events — from sales to check-in.',
     status: 'In development',
   },
   {
@@ -21,16 +21,20 @@ const products = [
 const principles = [
   { n: '01', title: 'Build for the conditions here', body: 'Intermittent power, mobile data caps, USSD fallbacks. We engineer for the environment our users actually live in — then ship globally.' },
   { n: '02', title: 'Own the hard layer', body: 'Payments reconciliation, government API quirks, offline sync. The unglamorous infrastructure is where reliability is won or lost.' },
-  { n: '03', title: 'We use what we ship', body: 'Every product is used internally first. If it doesn\'t survive our own operations, it doesn\'t leave the building.' },
+  { n: '03', title: 'We use what we ship', body: "Every product is used internally first. If it doesn't survive our own operations, it doesn't leave the building." },
   { n: '04', title: 'Measure, then ship', body: 'We instrument what we deploy. Decisions come from logs and metrics, not hunches about what users want.' },
 ];
 
-export function HomePage({ onNavigate }: { onNavigate: (p: Page) => void }) {
+function scrollTo(id: string) {
+  const el = document.getElementById(id);
+  if (el) el.scrollIntoView({ behavior: 'smooth' });
+}
+
+export function HomePage() {
   return (
     <div>
-      {/* HERO — asymmetric, editorial */}
+      {/* HERO */}
       <section className="relative pt-28 sm:pt-32 pb-16 sm:pb-24 overflow-hidden">
-        <div className="absolute inset-0 grid-lines opacity-60" aria-hidden />
         <div className="absolute inset-0 bg-gradient-to-b from-transparent via-paper/40 to-paper" aria-hidden />
         <div className="relative max-w-page mx-auto px-5 sm:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-end">
@@ -41,7 +45,7 @@ export function HomePage({ onNavigate }: { onNavigate: (p: Page) => void }) {
                   Software company · Uganda
                 </span>
               </div>
-              <h1 className="font-display font-semibold text-display-xl text-ink text-balance">
+              <h1 className="font-display font-semibold text-display-lg text-ink text-balance">
                 We build in-house software for East Africa and beyond.
               </h1>
               <p className="mt-7 text-lg text-ink/70 leading-relaxed max-w-xl">
@@ -52,14 +56,14 @@ export function HomePage({ onNavigate }: { onNavigate: (p: Page) => void }) {
               </p>
               <div className="mt-9 flex flex-wrap items-center gap-4">
                 <button
-                  onClick={() => onNavigate('products')}
+                  onClick={() => scrollTo('products')}
                   className="inline-flex items-center gap-2 bg-ink text-paper px-6 py-3.5 font-medium hover:bg-deep transition-colors"
                 >
                   See what we build
                   <ArrowUpRight size={18} />
                 </button>
                 <button
-                  onClick={() => onNavigate('about')}
+                  onClick={() => scrollTo('about')}
                   className="inline-flex items-center gap-2 text-ink font-medium px-2 py-3.5 border-b-2 border-ink hover:border-deep hover:text-deep transition-colors"
                 >
                   Learn about us
@@ -67,7 +71,7 @@ export function HomePage({ onNavigate }: { onNavigate: (p: Page) => void }) {
               </div>
             </div>
 
-            {/* Stat panel — intentional asymmetry, not a card grid */}
+            {/* Stat panel */}
             <div className="lg:col-span-4 lg:pb-2 animate-fade-up" style={{ animationDelay: '0.12s' }}>
               <div className="bg-deep text-paper p-7 sm:p-8">
                 <p className="font-display text-5xl font-semibold leading-none">2019</p>
@@ -99,7 +103,7 @@ export function HomePage({ onNavigate }: { onNavigate: (p: Page) => void }) {
         </div>
       </section>
 
-      {/* PRODUCTS — asymmetric grid with a break */}
+      {/* PRODUCTS PREVIEW */}
       <section className="py-20 sm:py-28 bg-mist border-y border-rule">
         <div className="max-w-page mx-auto px-5 sm:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-14">
@@ -123,7 +127,11 @@ export function HomePage({ onNavigate }: { onNavigate: (p: Page) => void }) {
                 className="bg-paper p-7 sm:p-8 group hover:bg-deep hover:text-paper transition-colors duration-300"
               >
                 <div className="flex items-center justify-between">
-                  <s.icon size={26} className="text-deep group-hover:text-paper transition-colors" strokeWidth={1.5} />
+                  {s.name === 'Koddly' ? (
+                    <KoddlyLogo size={26} />
+                  ) : s.icon ? (
+                    <s.icon size={26} className="text-deep group-hover:text-paper transition-colors" strokeWidth={1.5} />
+                  ) : null}
                   <span className="shrink-0 text-[0.7rem] uppercase tracking-wider text-ink/50 border border-rule px-2 py-1 group-hover:text-paper/60 group-hover:border-paper/30 transition-colors">
                     {s.status}
                   </span>
@@ -139,7 +147,7 @@ export function HomePage({ onNavigate }: { onNavigate: (p: Page) => void }) {
 
           <div className="mt-10">
             <button
-              onClick={() => onNavigate('products')}
+              onClick={() => scrollTo('products')}
               className="inline-flex items-center gap-2 font-medium text-ink hover:text-deep transition-colors border-b-2 border-ink hover:border-deep pb-1"
             >
               See product details <ArrowUpRight size={17} />
@@ -148,9 +156,7 @@ export function HomePage({ onNavigate }: { onNavigate: (p: Page) => void }) {
         </div>
       </section>
 
-
-
-      {/* PRINCIPLES — numbered editorial list, grid break */}
+      {/* PRINCIPLES */}
       <section className="py-20 sm:py-28">
         <div className="max-w-page mx-auto px-5 sm:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
@@ -198,7 +204,7 @@ export function HomePage({ onNavigate }: { onNavigate: (p: Page) => void }) {
             </div>
             <div className="lg:col-span-4 lg:flex lg:justify-end">
               <button
-                onClick={() => onNavigate('contact')}
+                onClick={() => scrollTo('contact')}
                 className="inline-flex items-center gap-2 bg-paper text-ink px-6 py-4 font-medium hover:bg-deep hover:text-paper transition-colors"
               >
                 Get in touch <ArrowUpRight size={18} />

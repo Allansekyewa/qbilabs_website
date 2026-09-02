@@ -1,15 +1,20 @@
 import { ArrowUpRight, MapPin, Mail, Phone } from 'lucide-react';
 import { Logo } from './Logo';
-import { navItems, type Page } from '@/types';
+import { navItems } from '@/types';
 
-export function Footer({ onNavigate }: { onNavigate: (p: Page) => void }) {
+function scrollTo(id: string) {
+  const el = document.getElementById(id);
+  if (el) el.scrollIntoView({ behavior: 'smooth' });
+}
+
+export function Footer() {
   return (
     <footer className="bg-ink text-paper">
       <div className="max-w-page mx-auto px-5 sm:px-8 pt-16 pb-10">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-8">
           <div className="md:col-span-5">
             <div className="[&_span]:text-paper [&_.fill-paper]:fill-paper">
-              <Logo onClick={onNavigate} size={30} />
+              <Logo onClick={() => scrollTo('home')} size={30} />
             </div>
             <p className="mt-5 text-paper/70 text-[0.95rem] leading-relaxed max-w-sm">
               A software company in Uganda. We build in-house products
@@ -36,7 +41,7 @@ export function Footer({ onNavigate }: { onNavigate: (p: Page) => void }) {
               {navItems.map((item) => (
                 <li key={item.id}>
                   <button
-                    onClick={() => onNavigate(item.id)}
+                    onClick={() => scrollTo(item.id)}
                     className="text-paper/80 hover:text-paper text-[0.95rem] transition-colors"
                   >
                     {item.label}
@@ -51,11 +56,6 @@ export function Footer({ onNavigate }: { onNavigate: (p: Page) => void }) {
               Company
             </h4>
             <ul className="space-y-2.5 text-[0.95rem]">
-              <li>
-                <a href="mailto:careers@qbilabs.ug" className="text-paper/80 hover:text-paper inline-flex items-center gap-1 transition-colors">
-                  Careers <ArrowUpRight size={14} />
-                </a>
-              </li>
               <li>
                 <a href="mailto:alsekx@gmail.com" className="text-paper/80 hover:text-paper inline-flex items-center gap-1 transition-colors">
                   Partnerships <ArrowUpRight size={14} />

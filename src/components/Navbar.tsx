@@ -1,9 +1,14 @@
 import { useState, useEffect } from 'react';
 import { Menu, X, ArrowUpRight } from 'lucide-react';
 import { Logo } from './Logo';
-import { navItems, type Page } from '@/types';
+import { navItems } from '@/types';
 
-export function Navbar({ current, onNavigate }: { current: Page; onNavigate: (p: Page) => void }) {
+function scrollTo(id: string) {
+  const el = document.getElementById(id);
+  if (el) el.scrollIntoView({ behavior: 'smooth' });
+}
+
+export function Navbar() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -14,8 +19,8 @@ export function Navbar({ current, onNavigate }: { current: Page; onNavigate: (p:
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const go = (p: Page) => {
-    onNavigate(p);
+  const go = (id: string) => {
+    scrollTo(id);
     setOpen(false);
   };
 
@@ -26,15 +31,13 @@ export function Navbar({ current, onNavigate }: { current: Page; onNavigate: (p:
       }`}
     >
       <nav className="max-w-page mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
-        <Logo onClick={go} />
+        <Logo onClick={() => go('home')} />
         <div className="hidden md:flex items-center gap-1">
           {navItems.map((item) => (
             <button
               key={item.id}
               onClick={() => go(item.id)}
-              className={`px-3.5 py-2 text-[0.9rem] font-medium transition-colors ${
-                current === item.id ? 'text-deep' : 'text-ink/70 hover:text-ink'
-              }`}
+              className="px-3.5 py-2 text-[0.9rem] font-medium transition-colors text-ink/70 hover:text-ink"
             >
               {item.label}
             </button>
@@ -63,9 +66,7 @@ export function Navbar({ current, onNavigate }: { current: Page; onNavigate: (p:
               <button
                 key={item.id}
                 onClick={() => go(item.id)}
-                className={`text-left px-3 py-3 text-base font-medium border-b border-rule/60 ${
-                  current === item.id ? 'text-deep' : 'text-ink/80'
-                }`}
+                className="text-left px-3 py-3 text-base font-medium border-b border-rule/60 text-ink/80 hover:text-ink"
               >
                 {item.label}
               </button>
