@@ -70,9 +70,8 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-14 pt-6 border-t border-paper/15 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-[0.8rem] text-paper/50">
-          <p>© {new Date().getFullYear()} QbiLabs Ltd. Registered in Uganda.</p>
-          <p>Built in Uganda. Shipped everywhere.</p>
+        <div className="mt-14 pt-6 border-t border-paper/15 text-center text-[0.8rem] text-paper/50">
+          <p>© {new Date().getFullYear()} QbiLabs Ltd.</p>
         </div>
       </div>
     </footer>
