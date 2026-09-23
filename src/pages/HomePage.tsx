@@ -39,20 +39,12 @@ export function HomePage() {
         <div className="relative max-w-page mx-auto px-5 sm:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-end">
             <div className="lg:col-span-8 animate-fade-up">
-              <div className="flex items-center gap-3 mb-6">
-                <span className="h-px w-10 bg-deep" />
-                <span className="font-display text-xs uppercase tracking-[0.2em] text-deep font-medium">
-                  Software company · Uganda
-                </span>
-              </div>
+
               <h1 className="font-display font-semibold text-display-lg text-ink text-balance">
-                We build in-house software for East Africa and beyond.
+                Let's work.
               </h1>
               <p className="mt-7 text-lg text-ink/70 leading-relaxed max-w-xl">
-                QbiLabs is a software company in Uganda, just outside Kampala.
-                We design, build, and operate our own platforms, mobile apps,
-                and data systems — technology engineered for how things work
-                here, and built to travel further.
+                We build software. We ship it. We keep it running.
               </p>
               <div className="mt-9 flex flex-wrap items-center gap-4">
                 <button

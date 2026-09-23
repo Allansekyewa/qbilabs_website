@@ -27,7 +27,7 @@ export function Navbar() {
   return (
     <header
       className={`fixed top-0 inset-x-0 z-50 transition-colors duration-300 ${
-        scrolled || open ? 'bg-paper/95 backdrop-blur-sm border-b border-rule' : 'bg-transparent'
+        scrolled || open ? 'bg-paper border-b border-rule' : 'bg-transparent'
       }`}
     >
       <nav className="max-w-page mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">

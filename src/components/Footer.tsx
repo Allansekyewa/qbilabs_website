@@ -17,8 +17,7 @@ export function Footer() {
               <Logo onClick={() => scrollTo('home')} size={30} />
             </div>
             <p className="mt-5 text-paper/70 text-[0.95rem] leading-relaxed max-w-sm">
-              A software company in Uganda. We build in-house products
-              for East Africa — and the ones that travel beyond.
+              Let's work.
             </p>
             <div className="mt-6 space-y-2 text-[0.875rem] text-paper/60">
               <p className="flex items-center gap-2">
