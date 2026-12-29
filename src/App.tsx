@@ -10,16 +10,16 @@ function App() {
     <div className="min-h-screen bg-paper font-body text-ink">
       <Navbar />
       <main>
-        <section id="home">
+        <section id="home" className="scroll-mt-20">
           <HomePage />
         </section>
-        <section id="products">
+        <section id="products" className="scroll-mt-20">
           <ProductsPage />
         </section>
-        <section id="about">
+        <section id="about" className="scroll-mt-20">
           <AboutPage />
         </section>
-        <section id="contact">
+        <section id="contact" className="scroll-mt-20">
           <ContactPage />
         </section>
       </main>

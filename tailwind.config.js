@@ -4,8 +4,8 @@ export default {
   theme: {
     extend: {
       colors: {
-        ink: '#000000',
-        paper: '#ffffff',
+        ink: '#0B1220',
+        paper: '#F7F8FA',
         deep: {
           DEFAULT: '#0A2540',
           50: '#E6ECF2',
@@ -19,20 +19,23 @@ export default {
           800: '#041225',
           900: '#020B18',
         },
-        mist: '#F4F6F8',
-        rule: '#E2E6EB',
+        mist: '#EEF1F4',
+        rule: '#D8DEE6',
       },
       fontFamily: {
         display: ['"Sora"', 'system-ui', 'sans-serif'],
         body: ['"Manrope"', 'system-ui', 'sans-serif'],
       },
       fontSize: {
-        'display-xl': ['clamp(2.75rem, 6vw, 5rem)', { lineHeight: '1.02', letterSpacing: '-0.02em' }],
-        'display-lg': ['clamp(2.25rem, 4.5vw, 3.75rem)', { lineHeight: '1.05', letterSpacing: '-0.02em' }],
-        'display-md': ['clamp(1.875rem, 3.5vw, 2.75rem)', { lineHeight: '1.1', letterSpacing: '-0.015em' }],
+        'display-xl': ['clamp(2.75rem, 6vw, 4.75rem)', { lineHeight: '1.02', letterSpacing: '-0.03em' }],
+        'display-lg': ['clamp(2.15rem, 4.2vw, 3.5rem)', { lineHeight: '1.08', letterSpacing: '-0.025em' }],
+        'display-md': ['clamp(1.75rem, 3.2vw, 2.5rem)', { lineHeight: '1.15', letterSpacing: '-0.02em' }],
       },
       maxWidth: {
-        page: '1240px',
+        page: '1120px',
+      },
+      letterSpacing: {
+        section: '0.16em',
       },
     },
   },
