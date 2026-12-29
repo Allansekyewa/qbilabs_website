@@ -47,10 +47,10 @@ const products = [
 ];
 
 const process = [
-  { step: 'Identify', desc: "Find problems in East African operations that existing software doesn't solve well — then decide whether to build our own." },
-  { step: 'Prototype', desc: "A working prototype reaches real users within weeks. We learn fast, kill what doesn't work, and iterate on what does." },
-  { step: 'Build', desc: 'Short sprints with the product live the whole time. We ship to production early and improve in the open.' },
-  { step: 'Operate', desc: 'We run what we build — monitoring, support, and continuous improvement. The product never leaves our hands.' },
+  { step: 'Build', desc: 'We design and develop the product around a real operational problem.' },
+  { step: 'Deploy', desc: 'We implement, integrate, and train the teams who will use it.' },
+  { step: 'Support', desc: 'We stay on for maintenance and product support after launch.' },
+  { step: 'Improve', desc: 'We keep shipping fixes and improvements once the product is in use.' },
 ];
 
 export function ProductsPage() {
@@ -62,13 +62,13 @@ export function ProductsPage() {
             <div className="lg:col-span-8">
               <p className="section-label">Products</p>
               <h2 className="mt-5 font-display font-semibold text-display-lg text-ink text-balance">
-                Designed, built, and operated by the same team.
+                Proprietary software products and platforms.
               </h2>
             </div>
             <div className="lg:col-span-4 lg:pt-10">
               <p className="text-ink/60 text-lg leading-relaxed">
-                We don&apos;t build for outside clients. Every product here is
-                ours — conceived, engineered, and maintained in-house.
+                We develop and support our own platforms alongside client
+                services work.
               </p>
             </div>
           </div>
@@ -138,7 +138,7 @@ export function ProductsPage() {
       <section className="py-20 sm:py-28 bg-mist/70 border-b border-rule">
         <div className="max-w-page mx-auto px-5 sm:px-8">
           <h2 className="font-display font-semibold text-display-md text-ink mb-12 text-balance max-w-xl">
-            From idea to live operation.
+            From development to supported operation.
           </h2>
           <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-6">
             {process.map((p, i) => (
@@ -158,11 +158,11 @@ export function ProductsPage() {
         <div className="max-w-page mx-auto px-5 sm:px-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
           <div>
             <h2 className="font-display text-xl sm:text-2xl font-semibold text-ink">
-              Early access or partnership
+              Product enquiry or partnership
             </h2>
             <p className="mt-2 text-ink/55 max-w-md">
-              We&apos;re selective about partners, and open to operators who need
-              what we&apos;re building.
+              Ask about Koddly, Stiz, licensing, distribution, or a related
+              technology partnership.
             </p>
           </div>
           <button onClick={() => scrollTo('contact')} className="btn-primary shrink-0">

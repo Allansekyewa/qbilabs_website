@@ -1,5 +1,25 @@
 import { ArrowUpRight, Mail, MapPin, Clock, Phone } from 'lucide-react';
 import { SiteImage } from '@/components/SiteImage';
+import { company } from '@/data/company';
+
+const channels = [
+  {
+    title: 'IT services',
+    body: 'Software, integration, infrastructure, security, cloud, hardware, consultancy, managed support, or staff augmentation.',
+  },
+  {
+    title: 'Products',
+    body: 'Koddly, Stiz, implementation, and product support.',
+  },
+  {
+    title: 'Partnerships',
+    body: 'Technology partnerships, distribution, and other collaborations.',
+  },
+  {
+    title: 'Careers and training',
+    body: 'Open roles and training enquiries.',
+  },
+];
 
 export function ContactPage() {
   return (
@@ -10,13 +30,13 @@ export function ContactPage() {
             <div className="lg:col-span-7">
               <p className="section-label">Contact</p>
               <h2 className="mt-5 font-display font-semibold text-display-lg text-ink text-balance">
-                Let&apos;s talk.
+                Talk to {company.shortName}.
               </h2>
             </div>
             <div className="lg:col-span-5 lg:pt-10">
               <p className="text-ink/60 text-lg leading-relaxed">
-                Partnerships, early access, or joining the team — reach out
-                directly. We read everything and reply within a week.
+                Reach {company.legalName} for services, products, partnerships,
+                or careers.
               </p>
             </div>
           </div>
@@ -32,42 +52,24 @@ export function ContactPage() {
                   General enquiries
                 </h3>
                 <p className="mt-3 text-ink/60 leading-relaxed max-w-md">
-                  The fastest way to reach us. Tell us what you&apos;re after —
-                  partnership, early access, a role, or a conversation.
+                  The fastest way to reach the company. Say whether you need a
+                  service, a product conversation, a partnership, or a role.
                 </p>
                 <a
-                  href="mailto:alsekx@gmail.com"
+                  href={`mailto:${company.email}`}
                   className="mt-6 btn-primary inline-flex"
                 >
-                  alsekx@gmail.com <ArrowUpRight size={17} />
+                  {company.email} <ArrowUpRight size={17} />
                 </a>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 border-t border-rule pt-10">
-                <div>
-                  <h3 className="section-label text-ink/40 mb-3">Careers</h3>
-                  <a
-                    href="mailto:careers@qbilabs.ug"
-                    className="inline-flex items-center gap-1.5 font-medium text-deep hover:text-ink transition-colors"
-                  >
-                    careers@qbilabs.ug <ArrowUpRight size={14} />
-                  </a>
-                  <p className="mt-2 text-sm text-ink/50">
-                    Open roles and unsolicited portfolios.
-                  </p>
-                </div>
-                <div>
-                  <h3 className="section-label text-ink/40 mb-3">Press</h3>
-                  <a
-                    href="mailto:press@qbilabs.ug"
-                    className="inline-flex items-center gap-1.5 font-medium text-deep hover:text-ink transition-colors"
-                  >
-                    press@qbilabs.ug <ArrowUpRight size={14} />
-                  </a>
-                  <p className="mt-2 text-sm text-ink/50">
-                    Media enquiries and press requests.
-                  </p>
-                </div>
+                {channels.map((channel) => (
+                  <div key={channel.title}>
+                    <h3 className="font-display text-base font-semibold text-ink">{channel.title}</h3>
+                    <p className="mt-2 text-sm text-ink/55 leading-relaxed">{channel.body}</p>
+                  </div>
+                ))}
               </div>
             </div>
 
@@ -85,7 +87,7 @@ export function ContactPage() {
                   </h3>
                   <div className="mt-5 space-y-5 text-[0.95rem]">
                     <a
-                      href="mailto:alsekx@gmail.com"
+                      href={`mailto:${company.email}`}
                       className="flex items-start gap-3 text-ink/70 hover:text-deep transition-colors"
                     >
                       <Mail size={17} className="text-deep shrink-0 mt-0.5" />
@@ -93,11 +95,11 @@ export function ContactPage() {
                         <p className="text-[0.65rem] uppercase tracking-section text-ink/40">
                           General
                         </p>
-                        <p className="mt-0.5">alsekx@gmail.com</p>
+                        <p className="mt-0.5">{company.email}</p>
                       </div>
                     </a>
                     <a
-                      href="tel:0761439068"
+                      href={company.phoneHref}
                       className="flex items-start gap-3 text-ink/70 hover:text-deep transition-colors"
                     >
                       <Phone size={17} className="text-deep shrink-0 mt-0.5" />
@@ -105,7 +107,7 @@ export function ContactPage() {
                         <p className="text-[0.65rem] uppercase tracking-section text-ink/40">
                           Phone
                         </p>
-                        <p className="mt-0.5">0761439068</p>
+                        <p className="mt-0.5">{company.phone}</p>
                       </div>
                     </a>
                   </div>
@@ -114,7 +116,7 @@ export function ContactPage() {
                 <div className="px-1 space-y-4 text-[0.95rem] text-ink/60">
                   <p className="flex items-start gap-3">
                     <MapPin size={17} className="text-deep shrink-0 mt-0.5" />
-                    Wakiso District — Greater Kampala, Uganda
+                    {company.location}
                   </p>
                   <p className="flex items-start gap-3">
                     <Clock size={17} className="text-deep shrink-0 mt-0.5" />

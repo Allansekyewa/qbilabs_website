@@ -9,13 +9,26 @@ const sectionIds = [...navItems.map((item) => item.id), 'contact'];
 export function Navbar() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [overHero, setOverHero] = useState(true);
   const [active, setActive] = useState('home');
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 8);
+      const hero = document.querySelector('[data-hero]');
+      if (hero) {
+        setOverHero(hero.getBoundingClientRect().bottom > 88);
+      } else {
+        setOverHero(false);
+      }
+    };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    window.addEventListener('resize', onScroll);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
   }, []);
 
   useEffect(() => {
@@ -52,23 +65,33 @@ export function Navbar() {
     setOpen(false);
   };
 
+  const lightNav = overHero && !open;
+
   return (
     <header
       className={`fixed top-0 inset-x-0 z-50 transition-[background-color,border-color,backdrop-filter] duration-300 ${
-        scrolled || open
-          ? 'bg-paper/95 backdrop-blur-md border-b border-rule'
-          : 'bg-paper/80 backdrop-blur-sm border-b border-transparent'
+        lightNav
+          ? 'bg-transparent border-b border-transparent'
+          : scrolled || open
+            ? 'bg-paper/95 backdrop-blur-md border-b border-rule'
+            : 'bg-paper/80 backdrop-blur-sm border-b border-transparent'
       }`}
     >
       <nav className="max-w-page mx-auto px-5 sm:px-8 h-[4.25rem] flex items-center justify-between">
-        <Logo onClick={() => go('home')} size={28} />
+        <Logo onClick={() => go('home')} size={28} inverted={lightNav} />
         <div className="hidden md:flex items-center gap-1">
           {navItems.map((item) => (
             <button
               key={item.id}
               onClick={() => go(item.id)}
               className={`px-3.5 py-2 text-[0.875rem] font-medium transition-colors ${
-                active === item.id ? 'text-ink' : 'text-ink/55 hover:text-ink'
+                lightNav
+                  ? active === item.id
+                    ? 'text-paper'
+                    : 'text-paper/70 hover:text-paper'
+                  : active === item.id
+                    ? 'text-ink'
+                    : 'text-ink/55 hover:text-ink'
               }`}
               aria-current={active === item.id ? 'true' : undefined}
             >
@@ -77,15 +100,21 @@ export function Navbar() {
           ))}
           <button
             onClick={() => go('contact')}
-            className={`ml-4 text-[0.875rem] font-medium link-underline ${
-              active === 'contact' ? 'text-ink border-deep' : 'text-deep'
+            className={`ml-4 text-[0.875rem] font-medium border-b pb-0.5 transition-colors ${
+              lightNav
+                ? active === 'contact'
+                  ? 'text-paper border-paper'
+                  : 'text-paper/80 border-paper/35 hover:text-paper hover:border-paper'
+                : active === 'contact'
+                  ? 'text-ink border-deep'
+                  : 'text-deep border-ink/25 hover:text-deep hover:border-deep'
             }`}
           >
             Contact
           </button>
         </div>
         <button
-          className="md:hidden p-2 -mr-2 text-ink/80"
+          className={`md:hidden p-2 -mr-2 ${lightNav ? 'text-paper/90' : 'text-ink/80'}`}
           onClick={() => setOpen((v) => !v)}
           aria-label={open ? 'Close menu' : 'Open menu'}
           aria-expanded={open}

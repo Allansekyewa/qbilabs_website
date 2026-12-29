@@ -1,6 +1,7 @@
 import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
 import { HomePage } from '@/pages/HomePage';
+import { ServicesPage } from '@/pages/ServicesPage';
 import { ProductsPage } from '@/pages/ProductsPage';
 import { AboutPage } from '@/pages/AboutPage';
 import { ContactPage } from '@/pages/ContactPage';
@@ -12,6 +13,9 @@ function App() {
       <main>
         <section id="home" className="scroll-mt-20">
           <HomePage />
+        </section>
+        <section id="services" className="scroll-mt-20">
+          <ServicesPage />
         </section>
         <section id="products" className="scroll-mt-20">
           <ProductsPage />
