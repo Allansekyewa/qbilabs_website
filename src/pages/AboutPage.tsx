@@ -44,8 +44,8 @@ export function AboutPage() {
         </div>
       </section>
 
-      <div className="photo-frame">
-        <div className="aspect-[21/9] min-h-[220px] sm:min-h-[320px]">
+      <div className="photo-frame w-full max-w-full">
+        <div className="h-[220px] sm:h-[320px] lg:h-[420px] w-full">
           <SiteImage
             src="/images/kampala-street.jpg"
             alt="A Kampala street at late afternoon with traffic and pedestrians"
@@ -75,10 +75,10 @@ export function AboutPage() {
               </div>
             </div>
             <div className="lg:col-span-4 lg:col-start-9">
-              <div className="photo-frame aspect-[4/5] mb-8">
+              <div className="photo-frame aspect-[4/5] mb-8 rounded-[1.6rem]">
                 <SiteImage
-                  src="/images/hero-studio.jpg"
-                  alt="Engineers working in a technology studio"
+                  src="/images/about-team.jpg"
+                  alt="The QbiLabs team standing together in a Kampala office"
                 />
               </div>
               <p className="text-sm text-ink/45">{company.location}</p>

@@ -9,36 +9,45 @@
     scroll-behavior: smooth;
   }
   body {
-    font-family: 'Manrope', system-ui, sans-serif;
-    background-color: #F7F8FA;
-    color: #0B1220;
+    font-family: Inter, system-ui, sans-serif;
+    background-color: #ffffff;
+    color: #031335;
   }
   ::selection {
-    background-color: #0A2540;
+    background-color: #092256;
     color: #ffffff;
   }
   button:focus-visible,
   a:focus-visible {
-    outline: 2px solid #0A2540;
+    outline: 2px solid #1d4ed8;
     outline-offset: 3px;
   }
 }
 
 @layer components {
   .section-label {
-    @apply font-display text-[0.7rem] uppercase tracking-section text-deep font-medium;
+    @apply font-display text-[0.72rem] uppercase tracking-section text-accent font-semibold;
   }
   .btn-primary {
-    @apply inline-flex items-center gap-2 bg-deep text-paper px-5 py-3 text-[0.95rem] font-medium transition-colors hover:bg-ink;
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-navy text-paper px-5 py-3 text-[0.95rem] font-semibold transition-colors hover:bg-deep;
   }
   .btn-ghost {
-    @apply inline-flex items-center gap-2 text-ink/80 font-medium text-[0.95rem] transition-colors hover:text-deep;
+    @apply inline-flex items-center gap-2 text-accent font-semibold text-[0.95rem] transition-colors hover:text-deep;
   }
   .link-underline {
-    @apply border-b border-ink/25 pb-0.5 transition-colors hover:border-deep hover:text-deep;
+    @apply border-b border-accent/30 pb-0.5 transition-colors hover:border-accent;
   }
   .photo-frame {
-    @apply overflow-hidden bg-mist;
+    @apply overflow-hidden rounded-3xl bg-mist;
+  }
+  .blob-a {
+    border-radius: 42% 58% 48% 52% / 46% 42% 58% 54%;
+  }
+  .blob-b {
+    border-radius: 58% 42% 55% 45% / 48% 55% 45% 52%;
+  }
+  .blob-c {
+    border-radius: 48% 52% 40% 60% / 55% 42% 58% 45%;
   }
 }
 

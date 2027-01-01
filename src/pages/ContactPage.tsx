@@ -81,7 +81,7 @@ export function ContactPage() {
                     alt="A quiet office reception in Greater Kampala"
                   />
                 </div>
-                <div className="border border-rule p-7 sm:p-8 bg-paper">
+                <div className="rounded-2xl border border-rule p-7 sm:p-8 bg-white shadow-card">
                   <h3 className="font-display text-base font-semibold text-ink">
                     Direct lines
                   </h3>

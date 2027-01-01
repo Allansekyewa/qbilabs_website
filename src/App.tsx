@@ -8,22 +8,22 @@ import { ContactPage } from '@/pages/ContactPage';
 
 function App() {
   return (
-    <div className="min-h-screen bg-paper font-body text-ink">
+    <div className="min-h-screen bg-white font-body text-ink">
       <Navbar />
       <main>
-        <section id="home" className="scroll-mt-20">
+        <section id="home" className="scroll-mt-[4.5rem]">
           <HomePage />
         </section>
-        <section id="services" className="scroll-mt-20">
+        <section id="services" className="scroll-mt-[4.5rem]">
           <ServicesPage />
         </section>
-        <section id="products" className="scroll-mt-20">
+        <section id="products" className="scroll-mt-[4.5rem]">
           <ProductsPage />
         </section>
-        <section id="about" className="scroll-mt-20">
+        <section id="about" className="scroll-mt-[4.5rem]">
           <AboutPage />
         </section>
-        <section id="contact" className="scroll-mt-20">
+        <section id="contact" className="scroll-mt-[4.5rem]">
           <ContactPage />
         </section>
       </main>

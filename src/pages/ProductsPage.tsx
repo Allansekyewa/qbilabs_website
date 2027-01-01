@@ -21,7 +21,7 @@ const products = [
       'Landlord & tenant management',
     ],
     gallery: [
-      { src: '/images/koddly-restaurant.jpg', alt: 'Guests ordering from phones at a restaurant table' },
+      { src: '/images/koddly-rent.jpg', alt: 'A tenant paying rent from a laptop at home' },
       { src: '/images/koddly-service.jpg', alt: 'Hospitality staff holding an order ticket' },
       { src: '/images/koddly-tenant.jpg', alt: 'A tenant checking a payment on a phone' },
     ],
@@ -41,7 +41,7 @@ const products = [
       'Top-up & transfer between students',
     ],
     gallery: [
-      { src: '/images/stiz-campus.jpg', alt: 'Students paying at a school canteen' },
+      { src: '/images/stiz-oversight.jpg', alt: 'A school administrator and a parent reviewing a student wallet on a tablet' },
     ],
   },
 ];

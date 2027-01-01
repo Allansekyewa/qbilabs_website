@@ -1,11 +1,12 @@
 import { ArrowUpRight } from 'lucide-react';
+import { SiteImage } from '@/components/SiteImage';
 import { engagement, services } from '@/data/company';
 import { scrollTo } from '@/lib/scroll';
 
 export function ServicesPage() {
   return (
     <div>
-      <section className="pt-14 sm:pt-16 pb-10 border-b border-rule">
+      <section className="pt-16 sm:pt-20 pb-10 border-b border-rule">
         <div className="max-w-page mx-auto px-5 sm:px-8">
           <p className="section-label">Services</p>
           <div className="mt-4 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
@@ -21,14 +22,30 @@ export function ServicesPage() {
 
       <section className="py-10 sm:py-12 border-b border-rule">
         <div className="max-w-page mx-auto px-5 sm:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-8">
-            {services.map((service) => (
-              <article key={service.n} className="border-t border-rule pt-5">
-                <div className="flex items-baseline gap-3">
-                  <p className="font-display text-sm font-medium text-deep/40 tabular-nums">{service.n}</p>
-                  <h3 className="font-display text-lg font-semibold text-ink">{service.title}</h3>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            {services.map((service, index) => (
+              <article
+                key={service.n}
+                className={`rounded-[1.6rem] border border-rule bg-white shadow-card overflow-hidden ${
+                  index === services.length - 1 ? 'md:col-span-2 md:grid md:grid-cols-2' : ''
+                }`}
+              >
+                <div
+                  className={
+                    index === services.length - 1
+                      ? 'aspect-[16/10] md:aspect-auto md:min-h-[280px]'
+                      : 'aspect-[16/10]'
+                  }
+                >
+                  <SiteImage src={service.image} alt={service.alt} />
                 </div>
-                <p className="mt-2 text-[0.95rem] text-ink/65">{service.body}</p>
+                <div className="p-6">
+                  <div className="flex items-baseline gap-3">
+                    <p className="font-display text-sm font-medium text-deep/40 tabular-nums">{service.n}</p>
+                    <h3 className="font-display text-lg font-semibold text-ink">{service.title}</h3>
+                  </div>
+                  <p className="mt-2 text-[0.95rem] text-ink/65">{service.body}</p>
+                </div>
               </article>
             ))}
           </div>
