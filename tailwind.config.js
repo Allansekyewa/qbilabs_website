@@ -29,6 +29,7 @@ export default {
           900: '#030B1D',
         },
         accent: '#1D4ED8',
+        qorange: '#FF6B00',
         mist: '#F4F7FB',
         skyband: '#E8F1FF',
         rule: '#E4EAF2',

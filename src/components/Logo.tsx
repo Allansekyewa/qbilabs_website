@@ -4,8 +4,9 @@ type LogoProps = {
   inverted?: boolean;
 };
 
+const Q_ORANGE = '#FF6B00';
+
 export function Logo({ onClick, size = 32, inverted = false }: LogoProps) {
-  const mark = inverted ? '#030B1D' : '#FFFFFF';
   const box = inverted ? 'bg-white' : 'bg-navy';
   const word = inverted ? 'text-white' : 'text-ink';
 
@@ -32,7 +33,7 @@ export function Logo({ onClick, size = 32, inverted = false }: LogoProps) {
         >
           <path
             d="M 14.75 29.09 A 10.5 10.5 0 1 1 25.25 29.09"
-            stroke={mark}
+            stroke={Q_ORANGE}
             strokeWidth="3.4"
             strokeLinecap="round"
             fill="none"
@@ -42,14 +43,14 @@ export function Logo({ onClick, size = 32, inverted = false }: LogoProps) {
             y1="27"
             x2="30.5"
             y2="34.5"
-            stroke={mark}
+            stroke={Q_ORANGE}
             strokeWidth="3.4"
             strokeLinecap="round"
           />
         </svg>
       </span>
       <span className={`font-display font-semibold text-[1.05rem] tracking-tight ${word}`}>
-        QbiLabs
+        <span className="text-qorange">Q</span>biLabs
       </span>
     </button>
   );

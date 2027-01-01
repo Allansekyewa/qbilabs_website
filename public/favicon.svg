@@ -2,7 +2,7 @@
   <!-- Q broken arc — 300° sweep, gap at bottom-right -->
   <path
     d="M 14.75 29.09 A 10.5 10.5 0 1 1 25.25 29.09"
-    stroke="#0A2540"
+    stroke="#FF6B00"
     stroke-width="3.4"
     stroke-linecap="round"
     fill="none"
@@ -11,7 +11,7 @@
   <line
     x1="22" y1="27"
     x2="30.5" y2="34.5"
-    stroke="#0A2540"
+    stroke="#FF6B00"
     stroke-width="3.4"
     stroke-linecap="round"
   />
