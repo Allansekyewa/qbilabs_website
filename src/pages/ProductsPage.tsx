@@ -30,7 +30,7 @@ const products = [
     icon: Wallet,
     name: 'Stiz',
     tagline: 'Wallet for schools & students.',
-    status: 'Coming soon',
+    status: 'In development',
     desc: 'A digital wallet designed for schools and students to manage upkeep money. Students receive funds, spend at approved vendors, and track their balance — while schools and parents oversee spending with controls and visibility.',
     features: [
       'Student digital wallet',

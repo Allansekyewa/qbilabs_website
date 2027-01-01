@@ -1,10 +1,17 @@
 export const company = {
   legalName: 'QBI LABS CO. - SMC LIMITED',
   shortName: 'QbiLabs',
-  location: 'Wakiso District — Greater Kampala',
+  location: 'Worldwide',
   email: 'alsekx@gmail.com',
+  emailHref: 'https://mail.google.com/mail/?view=cm&fs=1&to=alsekx%40gmail.com',
   phone: '0761439068',
   phoneHref: 'tel:0761439068',
+  social: {
+    tiktok: 'https://www.tiktok.com/@qbilabs',
+    instagram: 'https://www.instagram.com/qbilabs/',
+    x: 'https://x.com/qbilabs',
+  },
+  koddlyUrl: 'https://koddly.ug',
 };
 
 export const services = [

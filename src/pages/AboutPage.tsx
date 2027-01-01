@@ -6,7 +6,7 @@ import { scrollTo } from '@/lib/scroll';
 const points = [
   {
     title: 'Software and operations',
-    body: 'We build and support the systems organisations rely on, from applications and integrations to networks and day-to-day IT.',
+    body: 'We build and support the systems businesses rely on, from applications and integrations to networks and day-to-day IT.',
   },
   {
     title: 'Security and continuity',
@@ -17,8 +17,8 @@ const points = [
     body: 'Alongside client work, we develop and support proprietary platforms, including Koddly and Stiz.',
   },
   {
-    title: 'Based in Kampala',
-    body: 'We work from Greater Kampala and partner with organisations that need technology delivered and kept running.',
+    title: 'Working worldwide',
+    body: 'We partner with businesses wherever they operate and keep technology delivered and running.',
   },
 ];
 
@@ -31,7 +31,7 @@ export function AboutPage() {
             <div className="lg:col-span-7">
               <p className="section-label">About</p>
               <h2 className="mt-5 font-display font-semibold text-display-lg text-ink text-balance">
-                A technology company working from Kampala.
+                A global technology company.
               </h2>
             </div>
             <div className="lg:col-span-5 lg:pt-10">
@@ -44,14 +44,36 @@ export function AboutPage() {
         </div>
       </section>
 
-      <div className="photo-frame w-full max-w-full">
-        <div className="h-[220px] sm:h-[320px] lg:h-[420px] w-full">
+      <figure className="w-full">
+        <div className="h-[56vh] min-h-[340px] sm:h-[64vh] lg:h-[78vh] w-full overflow-hidden bg-mist">
           <SiteImage
             src="/images/kampala-street.jpg"
-            alt="A Kampala street at late afternoon with traffic and pedestrians"
+            alt="A real photograph of Kampala city, Uganda"
+            className="object-[center_42%]"
           />
         </div>
-      </div>
+        <figcaption className="max-w-page mx-auto px-5 sm:px-8 pt-3 text-xs text-ink/40">
+          Kampala, Uganda. Photo:{' '}
+          <a
+            href="https://commons.wikimedia.org/wiki/File:View_of_Kampala_city_1.jpg"
+            className="underline underline-offset-2 hover:text-ink/70"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Dr. S-mon
+          </a>
+          ,{' '}
+          <a
+            href="https://creativecommons.org/licenses/by/4.0/"
+            className="underline underline-offset-2 hover:text-ink/70"
+            target="_blank"
+            rel="noreferrer"
+          >
+            CC BY 4.0
+          </a>
+          , via Wikimedia Commons.
+        </figcaption>
+      </figure>
 
       <section className="py-20 sm:py-28">
         <div className="max-w-page mx-auto px-5 sm:px-8">
@@ -78,7 +100,7 @@ export function AboutPage() {
               <div className="photo-frame aspect-[4/5] mb-8 rounded-[1.6rem]">
                 <SiteImage
                   src="/images/about-team.jpg"
-                  alt="The QbiLabs team standing together in a Kampala office"
+                  alt="The QbiLabs team standing together in an office"
                 />
               </div>
               <p className="text-sm text-ink/45">{company.location}</p>

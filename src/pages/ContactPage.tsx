@@ -56,7 +56,9 @@ export function ContactPage() {
                   service, a product conversation, a partnership, or a role.
                 </p>
                 <a
-                  href={`mailto:${company.email}`}
+                  href={company.emailHref}
+                  target="_blank"
+                  rel="noreferrer"
                   className="mt-6 btn-primary inline-flex"
                 >
                   {company.email} <ArrowUpRight size={17} />
@@ -78,7 +80,7 @@ export function ContactPage() {
                 <div className="photo-frame aspect-[4/3]">
                   <SiteImage
                     src="/images/office-kampala.jpg"
-                    alt="A quiet office reception in Greater Kampala"
+                    alt="A quiet office reception"
                   />
                 </div>
                 <div className="rounded-2xl border border-rule p-7 sm:p-8 bg-white shadow-card">
@@ -87,7 +89,9 @@ export function ContactPage() {
                   </h3>
                   <div className="mt-5 space-y-5 text-[0.95rem]">
                     <a
-                      href={`mailto:${company.email}`}
+                      href={company.emailHref}
+                      target="_blank"
+                      rel="noreferrer"
                       className="flex items-start gap-3 text-ink/70 hover:text-deep transition-colors"
                     >
                       <Mail size={17} className="text-deep shrink-0 mt-0.5" />
@@ -120,7 +124,7 @@ export function ContactPage() {
                   </p>
                   <p className="flex items-start gap-3">
                     <Clock size={17} className="text-deep shrink-0 mt-0.5" />
-                    Mon – Fri, 9:00 – 17:00 EAT
+                    Mon – Fri, 9:00 – 17:00
                   </p>
                 </div>
               </div>
