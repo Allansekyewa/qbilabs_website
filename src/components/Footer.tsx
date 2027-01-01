@@ -3,6 +3,7 @@ import { Logo } from './Logo';
 import { InstagramIcon, TikTokIcon, XIcon } from './SocialIcons';
 import { navItems } from '@/types';
 import { company } from '@/data/company';
+import { assetUrl } from '@/lib/assetUrl';
 import { scrollTo } from '@/lib/scroll';
 
 const socialLinks = [
@@ -44,7 +45,7 @@ export function Footer() {
                 {accreditations.map((item) => (
                   <li key={item.src}>
                     <img
-                      src={item.src}
+                      src={assetUrl(item.src)}
                       alt={item.alt}
                       className={item.className}
                     />
